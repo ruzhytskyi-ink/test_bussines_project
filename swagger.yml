@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: "First Flask REST API"
+  description: "An API about busineses"
+  version: "1.0.0"
+
+servers:
+  - url: "/api"
+
+paths:
+  /businesses:
+    get:
+      operationId: businesses.read_all
+      tags:
+        - "Busineses"
+      summary: "Read the list of busineses"
+      responses:
+        "200":
+          description: "Successfully read busineses list"
+  
+  /businesses/{business_id}:
+    get:
+      operationId: businesses.read_one
+      tags:
+        - Businesses
+      summary: Read one business
+      parameters:
+        - name: business_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successfully read business
+        "404":
+          description: Business not found
